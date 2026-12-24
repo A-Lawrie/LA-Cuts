@@ -1,19 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from "react"
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 48);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+    const handler = () => setScrolled(window.scrollY > 48)
+    window.addEventListener("scroll", handler, { passive: true })
+    return () => window.removeEventListener("scroll", handler)
+  }, [])
 
   const scrollTo = (id: string) => {
-    setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+    setMenuOpen(false)
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+  }
 
   return (
     <nav
@@ -34,8 +34,8 @@ export default function Nav() {
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-10">
           {[
-            { label: "Work",    id: "work"    },
-            { label: "About",   id: "about"   },
+            { label: "Work", id: "work" },
+            { label: "About", id: "about" },
             { label: "Contact", id: "contact" },
           ].map(({ label, id }) => (
             <button
@@ -54,9 +54,21 @@ export default function Nav() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
-          <span className={`block w-5 h-px bg-[#eeeae5] transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-[6px]" : ""}`} />
-          <span className={`block w-5 h-px bg-[#eeeae5] transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`block w-5 h-px bg-[#eeeae5] transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-[6px]" : ""}`} />
+          <span
+            className={`block w-5 h-px bg-[#eeeae5] transition-all duration-300 ${
+              menuOpen ? "rotate-45 translate-y-[6px]" : ""
+            }`}
+          />
+          <span
+            className={`block w-5 h-px bg-[#eeeae5] transition-all duration-300 ${
+              menuOpen ? "opacity-0" : ""
+            }`}
+          />
+          <span
+            className={`block w-5 h-px bg-[#eeeae5] transition-all duration-300 ${
+              menuOpen ? "-rotate-45 -translate-y-[6px]" : ""
+            }`}
+          />
         </button>
       </div>
 
@@ -65,8 +77,8 @@ export default function Nav() {
         <div className="md:hidden border-t border-[rgba(238,234,229,0.07)] bg-[#0a0908]/98 backdrop-blur-sm">
           <div className="px-6 py-6 flex flex-col gap-5">
             {[
-              { label: "Work",    id: "work"    },
-              { label: "About",   id: "about"   },
+              { label: "Work", id: "work" },
+              { label: "About", id: "about" },
               { label: "Contact", id: "contact" },
             ].map(({ label, id }) => (
               <button
@@ -81,5 +93,5 @@ export default function Nav() {
         </div>
       )}
     </nav>
-  );
+  )
 }

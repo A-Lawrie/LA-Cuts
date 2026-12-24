@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import type { Session } from "@supabase/supabase-js";
-import { supabase } from "../lib/supabase";
+import { useState, useEffect } from "react"
+import type { Session } from "@supabase/supabase-js"
+import { supabase } from "../lib/supabase"
 import {
   Project,
   MainCategory,
@@ -8,103 +8,117 @@ import {
   LONGFORM_SUBCATEGORIES,
   SHORTFORM_SUBCATEGORIES,
   WORK_ITEMS,
-} from "../types";
-import { extractYouTubeId, getYouTubeThumbnail } from "../utils/youtube";
-import { extractDriveFileId, getDriveThumbnail } from "../utils/drive";
+} from "../types"
+import { extractYouTubeId, getYouTubeThumbnail } from "../utils/youtube"
+import { extractDriveFileId, getDriveThumbnail } from "../utils/drive"
 
 interface AdminProps {
-  projects: Project[];
-  onSave: (project: Project, isEditing: boolean) => Promise<void>;
-  onDelete: (id: string) => Promise<void>;
-  onToggleFeatured: (project: Project) => Promise<void>;
-  onClose: () => void;
+  projects: Project[]
+  onSave: (project: Project, isEditing: boolean) => Promise<void>
+  onDelete: (id: string) => Promise<void>
+  onToggleFeatured: (project: Project) => Promise<void>
+  onClose: () => void
 }
 
-type AdminTab = "manage" | "add";
+type AdminTab = "manage" | "add"
 
 const inputClass =
-  "w-full border border-[rgba(238,234,229,0.15)] bg-[#141210] px-4 py-3 text-[0.875rem] font-sans text-[#eeeae5] placeholder:text-[#3d3a38] focus:outline-none focus:border-[rgba(238,234,229,0.45)] transition-colors";
+  "w-full border border-[rgba(238,234,229,0.15)] bg-[#141210] px-4 py-3 text-[0.875rem] font-sans text-[#eeeae5] placeholder:text-[#3d3a38] focus:outline-none focus:border-[rgba(238,234,229,0.45)] transition-colors"
 
-export default function Admin({ projects, onSave, onDelete, onToggleFeatured, onClose }: AdminProps) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [authChecked, setAuthChecked] = useState(false);
+export default function Admin({
+  projects,
+  onSave,
+  onDelete,
+  onToggleFeatured,
+  onClose,
+}: AdminProps) {
+  const [session, setSession] = useState<Session | null>(null)
+  const [authChecked, setAuthChecked] = useState(false)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setAuthChecked(true);
-    });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession);
-    });
-    return () => listener.subscription.unsubscribe();
-  }, []);
+      setSession(data.session)
+      setAuthChecked(true)
+    })
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, newSession) => {
+        setSession(newSession)
+      },
+    )
+    return () => listener.subscription.unsubscribe()
+  }, [])
 
-  const [tab, setTab] = useState<AdminTab>("manage");
-  const [editingProject, setEditingProject] = useState<Project | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [actionError, setActionError] = useState("");
+  const [tab, setTab] = useState<AdminTab>("manage")
+  const [editingProject, setEditingProject] = useState<Project | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [actionError, setActionError] = useState("")
 
   const deleteProject = async (id: string) => {
-    if (!window.confirm("Delete this project?")) return;
-    setBusy(true);
-    setActionError("");
+    if (!window.confirm("Delete this project?")) return
+    setBusy(true)
+    setActionError("")
     try {
-      await onDelete(id);
+      await onDelete(id)
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Failed to delete project.");
+      setActionError(
+        err instanceof Error ? err.message : "Failed to delete project.",
+      )
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
-  };
+  }
 
   const toggleFeatured = async (id: string) => {
-    const project = projects.find((p) => p.id === id);
-    if (!project) return;
-    setActionError("");
+    const project = projects.find((p) => p.id === id)
+    if (!project) return
+    setActionError("")
     try {
-      await onToggleFeatured(project);
+      await onToggleFeatured(project)
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Failed to update project.");
+      setActionError(
+        err instanceof Error ? err.message : "Failed to update project.",
+      )
     }
-  };
+  }
 
   const handleSave = async (project: Project) => {
-    setBusy(true);
-    setActionError("");
+    setBusy(true)
+    setActionError("")
     try {
-      await onSave(project, editingProject !== null);
-      setEditingProject(null);
-      setTab("manage");
+      await onSave(project, editingProject !== null)
+      setEditingProject(null)
+      setTab("manage")
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Failed to save project.");
+      setActionError(
+        err instanceof Error ? err.message : "Failed to save project.",
+      )
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
-  };
+  }
 
   const startEdit = (project: Project) => {
-    setEditingProject(project);
-    setTab("add");
-  };
+    setEditingProject(project)
+    setTab("add")
+  }
 
   const cancelForm = () => {
-    setEditingProject(null);
-    setTab("manage");
-  };
+    setEditingProject(null)
+    setTab("manage")
+  }
 
-  const isFormView = tab === "add" || editingProject !== null;
+  const isFormView = tab === "add" || editingProject !== null
 
   if (!authChecked) {
     return (
       <div className="min-h-screen bg-[#0a0908] flex items-center justify-center">
         <p className="font-sans text-[#7a7570] text-sm">Loading…</p>
       </div>
-    );
+    )
   }
 
   if (!session) {
-    return <AdminLogin onClose={onClose} />;
+    return <AdminLogin onClose={onClose} />
   }
 
   return (
@@ -116,17 +130,20 @@ export default function Admin({ projects, onSave, onDelete, onToggleFeatured, on
               Lawrie — Admin
             </span>
             <div className="flex gap-6">
-              {(
-                [
-                  ["manage", "Projects"],
-                  ["add", "Add New"],
-                ] as [AdminTab, string][]
-              ).map(([t, label]) => (
+              {([
+                ["manage", "Projects"],
+                ["add", "Add New"],
+              ] as [AdminTab, string][]).map(([t, label]) => (
                 <button
                   key={t}
-                  onClick={() => { if (t === "manage") cancelForm(); else setTab(t); }}
+                  onClick={() => {
+                    if (t === "manage") cancelForm()
+                    else setTab(t)
+                  }}
                   className={`text-[11px] uppercase tracking-[0.2em] font-sans transition-colors ${
-                    tab === t ? "text-[#eeeae5]" : "text-[#7a7570] hover:text-[#eeeae5]"
+                    tab === t
+                      ? "text-[#eeeae5]"
+                      : "text-[#7a7570] hover:text-[#eeeae5]"
                   }`}
                 >
                   {label}
@@ -154,10 +171,17 @@ export default function Admin({ projects, onSave, onDelete, onToggleFeatured, on
 
       <main className="max-w-[1100px] mx-auto px-6 md:px-12 py-12">
         {actionError && (
-          <p className="text-[0.82rem] font-sans text-[#cc5555] mb-6">{actionError}</p>
+          <p className="text-[0.82rem] font-sans text-[#cc5555] mb-6">
+            {actionError}
+          </p>
         )}
         {isFormView ? (
-          <ProjectForm project={editingProject} busy={busy} onSave={handleSave} onCancel={cancelForm} />
+          <ProjectForm
+            project={editingProject}
+            busy={busy}
+            onSave={handleSave}
+            onCancel={cancelForm}
+          />
         ) : (
           <ProjectsTable
             projects={projects}
@@ -168,22 +192,25 @@ export default function Admin({ projects, onSave, onDelete, onToggleFeatured, on
         )}
       </main>
     </div>
-  );
+  )
 }
 
 function AdminLogin({ onClose }: { onClose: () => void }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState(false)
 
   const handleLogin = async () => {
-    setLoading(true);
-    setError("");
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
-    if (error) setError(error.message);
-  };
+    setLoading(true)
+    setError("")
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    })
+    setLoading(false)
+    if (error) setError(error.message)
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0908] flex items-center justify-center px-6">
@@ -210,7 +237,9 @@ function AdminLogin({ onClose }: { onClose: () => void }) {
             placeholder="Password"
             className={inputClass}
           />
-          {error && <p className="text-[0.82rem] font-sans text-[#cc5555]">{error}</p>}
+          {error && (
+            <p className="text-[0.82rem] font-sans text-[#cc5555]">{error}</p>
+          )}
           <div className="flex gap-4 pt-2">
             <button
               type="button"
@@ -231,7 +260,7 @@ function AdminLogin({ onClose }: { onClose: () => void }) {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 function ProjectForm({
@@ -240,45 +269,58 @@ function ProjectForm({
   onSave,
   onCancel,
 }: {
-  project: Project | null;
-  busy: boolean;
-  onSave: (p: Project) => void;
-  onCancel: () => void;
+  project: Project | null
+  busy: boolean
+  onSave: (p: Project) => void
+  onCancel: () => void
 }) {
-  const [title, setTitle] = useState(project?.title ?? "");
-  const [videoSource, setVideoSource] = useState<VideoSource>(project?.videoSource ?? "youtube");
+  const [title, setTitle] = useState(project?.title ?? "")
+  const [videoSource, setVideoSource] = useState<VideoSource>(
+    project?.videoSource ?? "youtube",
+  )
   const [videoUrl, setVideoUrl] = useState(() => {
-    if (!project) return "";
+    if (!project) return ""
     return project.videoSource === "drive"
       ? `https://drive.google.com/file/d/${project.videoId}/view`
-      : `https://youtube.com/watch?v=${project.videoId}`;
-  });
-  const [mainCategory, setMainCategory] = useState<MainCategory>(project?.mainCategory ?? "longform");
-  const [subcategory, setSubcategory] = useState(project?.subcategory ?? "real-estate");
-  const [thumbnailUrl, setThumbnailUrl] = useState(project?.thumbnailUrl ?? "");
-  const [description, setDescription] = useState(project?.description ?? "");
-  const [featured, setFeatured] = useState(project?.featured ?? false);
-  const [workItems, setWorkItems] = useState<string[]>(project?.workItems ?? []);
-  const [error, setError] = useState("");
+      : `https://youtube.com/watch?v=${project.videoId}`
+  })
+  const [mainCategory, setMainCategory] = useState<MainCategory>(
+    project?.mainCategory ?? "longform",
+  )
+  const [subcategory, setSubcategory] = useState(
+    project?.subcategory ?? "real-estate",
+  )
+  const [thumbnailUrl, setThumbnailUrl] = useState(project?.thumbnailUrl ?? "")
+  const [description, setDescription] = useState(project?.description ?? "")
+  const [featured, setFeatured] = useState(project?.featured ?? false)
+  const [workItems, setWorkItems] = useState<string[]>(project?.workItems ?? [])
+  const [error, setError] = useState("")
 
   const subcategories = (
-    mainCategory === "longform" ? LONGFORM_SUBCATEGORIES : SHORTFORM_SUBCATEGORIES
-  ).filter((s) => s.id !== "all");
+    mainCategory === "longform"
+      ? LONGFORM_SUBCATEGORIES
+      : SHORTFORM_SUBCATEGORIES
+  ).filter((s) => s.id !== "all")
 
   const detectedId =
-    videoSource === "drive" ? extractDriveFileId(videoUrl) : extractYouTubeId(videoUrl);
+    videoSource === "drive"
+      ? extractDriveFileId(videoUrl)
+      : extractYouTubeId(videoUrl)
 
   const handleSubmit = () => {
-    if (!title.trim()) { setError("Project title is required."); return; }
+    if (!title.trim()) {
+      setError("Project title is required.")
+      return
+    }
     if (!detectedId) {
       setError(
         videoSource === "drive"
           ? "Please enter a valid Google Drive share link."
-          : "Please enter a valid YouTube URL."
-      );
-      return;
+          : "Please enter a valid YouTube URL.",
+      )
+      return
     }
-    setError("");
+    setError("")
     const saved: Project = {
       id: project?.id ?? Date.now().toString(),
       title: title.trim(),
@@ -291,15 +333,15 @@ function ProjectForm({
       featured,
       workItems,
       createdAt: project?.createdAt ?? new Date().toISOString().split("T")[0],
-    };
-    onSave(saved);
-  };
+    }
+    onSave(saved)
+  }
 
   const toggleWorkItem = (item: string) => {
     setWorkItems((prev) =>
-      prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
-    );
-  };
+      prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item],
+    )
+  }
 
   return (
     <div className="max-w-[600px]">
@@ -312,7 +354,13 @@ function ProjectForm({
 
       <div className="space-y-7">
         <Field label="Project Title">
-          <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Luxury Villa — Lavington" className={inputClass} />
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Luxury Villa — Lavington"
+            className={inputClass}
+          />
         </Field>
 
         <Field label="Video Source">
@@ -321,7 +369,10 @@ function ProjectForm({
               <button
                 key={src}
                 type="button"
-                onClick={() => { setVideoSource(src); setVideoUrl(""); }}
+                onClick={() => {
+                  setVideoSource(src)
+                  setVideoUrl("")
+                }}
                 className={`px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] font-sans transition-all ${
                   videoSource === src
                     ? "bg-[#eeeae5] text-[#0a0908]"
@@ -334,7 +385,11 @@ function ProjectForm({
           </div>
         </Field>
 
-        <Field label={videoSource === "drive" ? "Google Drive Share Link" : "YouTube URL"}>
+        <Field
+          label={
+            videoSource === "drive" ? "Google Drive Share Link" : "YouTube URL"
+          }
+        >
           <input
             type="text"
             value={videoUrl}
@@ -348,12 +403,19 @@ function ProjectForm({
           />
           {videoSource === "drive" && (
             <p className="mt-1.5 text-[11px] font-sans text-[#7a7570]">
-              Make sure the file's sharing setting is "Anyone with the link" — otherwise the video won't play for visitors.
+              Make sure the file's sharing setting is "Anyone with the link" —
+              otherwise the video won't play for visitors.
             </p>
           )}
           {videoUrl && (
-            <p className={`mt-1.5 text-[11px] font-sans ${detectedId ? "text-[#7a7570]" : "text-[#cc5555]"}`}>
-              {detectedId ? `✓ Video ID: ${detectedId}` : "✗ Could not detect a video ID"}
+            <p
+              className={`mt-1.5 text-[11px] font-sans ${
+                detectedId ? "text-[#7a7570]" : "text-[#cc5555]"
+              }`}
+            >
+              {detectedId
+                ? `✓ Video ID: ${detectedId}`
+                : "✗ Could not detect a video ID"}
             </p>
           )}
         </Field>
@@ -364,7 +426,10 @@ function ProjectForm({
               <button
                 key={cat}
                 type="button"
-                onClick={() => { setMainCategory(cat); setSubcategory("real-estate"); }}
+                onClick={() => {
+                  setMainCategory(cat)
+                  setSubcategory("real-estate")
+                }}
                 className={`px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] font-sans transition-all ${
                   mainCategory === cat
                     ? "bg-[#eeeae5] text-[#0a0908]"
@@ -385,10 +450,14 @@ function ProjectForm({
               className={`${inputClass} appearance-none pr-10 cursor-pointer`}
             >
               {subcategories.map(({ id, label }) => (
-                <option key={id} value={id} className="bg-[#141210]">{label}</option>
+                <option key={id} value={id} className="bg-[#141210]">
+                  {label}
+                </option>
               ))}
             </select>
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4a4845] pointer-events-none text-xs">↓</span>
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4a4845] pointer-events-none text-xs">
+              ↓
+            </span>
           </div>
         </Field>
 
@@ -407,7 +476,13 @@ function ProjectForm({
         </Field>
 
         <Field label="Description (optional)">
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} placeholder="Short description of the project..." className={`${inputClass} resize-none`} />
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={3}
+            placeholder="Short description of the project..."
+            className={`${inputClass} resize-none`}
+          />
         </Field>
 
         <Field label="What I Worked On">
@@ -432,21 +507,33 @@ function ProjectForm({
         {/* Featured toggle */}
         <div className="flex items-center justify-between py-4 border-t border-b border-[rgba(238,234,229,0.07)]">
           <div>
-            <span className="text-[0.875rem] font-sans text-[#eeeae5] font-medium">Feature this project</span>
-            <p className="text-[0.78rem] font-sans text-[#7a7570] mt-0.5">Highlights this project on the homepage</p>
+            <span className="text-[0.875rem] font-sans text-[#eeeae5] font-medium">
+              Feature this project
+            </span>
+            <p className="text-[0.78rem] font-sans text-[#7a7570] mt-0.5">
+              Highlights this project on the homepage
+            </p>
           </div>
           <button
             type="button"
             onClick={() => setFeatured(!featured)}
-            className={`relative w-10 h-5 transition-colors duration-300 ${featured ? "bg-[#eeeae5]" : "bg-[rgba(238,234,229,0.12)]"}`}
+            className={`relative w-10 h-5 transition-colors duration-300 ${
+              featured ? "bg-[#eeeae5]" : "bg-[rgba(238,234,229,0.12)]"
+            }`}
             role="switch"
             aria-checked={featured}
           >
-            <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-[#0a0908] transition-transform duration-300 ${featured ? "translate-x-5" : "translate-x-0"}`} />
+            <span
+              className={`absolute top-0.5 left-0.5 w-4 h-4 bg-[#0a0908] transition-transform duration-300 ${
+                featured ? "translate-x-5" : "translate-x-0"
+              }`}
+            />
           </button>
         </div>
 
-        {error && <p className="text-[0.82rem] font-sans text-[#cc5555]">{error}</p>}
+        {error && (
+          <p className="text-[0.82rem] font-sans text-[#cc5555]">{error}</p>
+        )}
 
         <div className="flex gap-4 pt-2">
           <button
@@ -467,17 +554,24 @@ function ProjectForm({
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
   return (
     <div>
-      <label className="block text-[10px] uppercase tracking-[0.25em] text-[#7a7570] font-sans mb-2">{label}</label>
+      <label className="block text-[10px] uppercase tracking-[0.25em] text-[#7a7570] font-sans mb-2">
+        {label}
+      </label>
       {children}
     </div>
-  );
+  )
 }
 
 function ProjectsTable({
@@ -486,23 +580,33 @@ function ProjectsTable({
   onDelete,
   onToggleFeatured,
 }: {
-  projects: Project[];
-  onEdit: (p: Project) => void;
-  onDelete: (id: string) => void;
-  onToggleFeatured: (id: string) => void;
+  projects: Project[]
+  onEdit: (p: Project) => void
+  onDelete: (id: string) => void
+  onToggleFeatured: (id: string) => void
 }) {
-  const [filter, setFilter] = useState<"all" | "longform" | "shortform">("all");
-  const filtered = filter === "all" ? projects : projects.filter((p) => p.mainCategory === filter);
+  const [filter, setFilter] = useState<"all" | "longform" | "shortform">("all")
+  const filtered =
+    filter === "all"
+      ? projects
+      : projects.filter((p) => p.mainCategory === filter)
   const getThumbnail = (p: Project) =>
     p.thumbnailUrl ||
-    (p.videoSource === "youtube" ? getYouTubeThumbnail(p.videoId) : getDriveThumbnail(p.videoId));
+    (p.videoSource === "youtube"
+      ? getYouTubeThumbnail(p.videoId)
+      : getDriveThumbnail(p.videoId))
 
   return (
     <div>
       <div className="flex justify-between items-center mb-8">
-        <h2 className="font-display text-[#eeeae5]" style={{ fontSize: "clamp(1.6rem, 2.5vw, 2rem)" }}>
+        <h2
+          className="font-display text-[#eeeae5]"
+          style={{ fontSize: "clamp(1.6rem, 2.5vw, 2rem)" }}
+        >
           Projects{" "}
-          <span className="text-[#4a4845] font-sans text-base font-normal">({projects.length})</span>
+          <span className="text-[#4a4845] font-sans text-base font-normal">
+            ({projects.length})
+          </span>
         </h2>
         <div className="flex gap-5">
           {(["all", "longform", "shortform"] as const).map((f) => (
@@ -510,10 +614,16 @@ function ProjectsTable({
               key={f}
               onClick={() => setFilter(f)}
               className={`text-[10px] uppercase tracking-[0.22em] font-sans transition-colors ${
-                filter === f ? "text-[#eeeae5]" : "text-[#4a4845] hover:text-[#7a7570]"
+                filter === f
+                  ? "text-[#eeeae5]"
+                  : "text-[#4a4845] hover:text-[#7a7570]"
               }`}
             >
-              {f === "all" ? "All" : f === "longform" ? "Long Form" : "Short Form"}
+              {f === "all"
+                ? "All"
+                : f === "longform"
+                  ? "Long Form"
+                  : "Short Form"}
             </button>
           ))}
         </div>
@@ -526,8 +636,20 @@ function ProjectsTable({
       ) : (
         <div className="border border-[rgba(238,234,229,0.07)]">
           <div className="grid grid-cols-[56px_1fr_100px_110px_70px_100px] gap-4 px-5 py-3 border-b border-[rgba(238,234,229,0.07)] bg-[rgba(238,234,229,0.02)]">
-            {["", "Title", "Category", "Subcategory", "Featured", "Actions"].map((h) => (
-              <span key={h} className="text-[9px] uppercase tracking-[0.25em] text-[#4a4845] font-sans">{h}</span>
+            {[
+              "",
+              "Title",
+              "Category",
+              "Subcategory",
+              "Featured",
+              "Actions",
+            ].map((h) => (
+              <span
+                key={h}
+                className="text-[9px] uppercase tracking-[0.25em] text-[#4a4845] font-sans"
+              >
+                {h}
+              </span>
             ))}
           </div>
 
@@ -535,28 +657,50 @@ function ProjectsTable({
             <div
               key={project.id}
               className={`grid grid-cols-[56px_1fr_100px_110px_70px_100px] gap-4 px-5 py-3.5 items-center hover:bg-[rgba(238,234,229,0.02)] transition-colors ${
-                i < filtered.length - 1 ? "border-b border-[rgba(238,234,229,0.05)]" : ""
+                i < filtered.length - 1
+                  ? "border-b border-[rgba(238,234,229,0.05)]"
+                  : ""
               }`}
             >
-            <img src={getThumbnail(project)} alt={project.title} className="w-14 aspect-video object-cover bg-[#1a1715]" />  
-              <span className="text-[0.82rem] font-sans text-[#eeeae5] truncate pr-2">{project.title}</span>
+              <img
+                src={getThumbnail(project)}
+                alt={project.title}
+                className="w-14 aspect-video object-cover bg-[#1a1715]"
+              />
+              <span className="text-[0.82rem] font-sans text-[#eeeae5] truncate pr-2">
+                {project.title}
+              </span>
               <span className="text-[10px] font-sans text-[#7a7570] uppercase tracking-wide">
                 {project.mainCategory === "longform" ? "Long" : "Short"}
               </span>
               <span className="text-[10px] font-sans text-[#7a7570] capitalize">
                 {project.subcategory.replace(/-/g, " ")}
               </span>
-              <button onClick={() => onToggleFeatured(project.id)} className="text-[12px] text-[#7a7570] hover:text-[#eeeae5] transition-colors text-left" title="Toggle featured">
+              <button
+                onClick={() => onToggleFeatured(project.id)}
+                className="text-[12px] text-[#7a7570] hover:text-[#eeeae5] transition-colors text-left"
+                title="Toggle featured"
+              >
                 {project.featured ? "★" : "☆"}
               </button>
               <div className="flex gap-3">
-                <button onClick={() => onEdit(project)} className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#7a7570] hover:text-[#eeeae5] transition-colors">Edit</button>
-                <button onClick={() => onDelete(project.id)} className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#7a7570] hover:text-[#cc5555] transition-colors">Del</button>
+                <button
+                  onClick={() => onEdit(project)}
+                  className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#7a7570] hover:text-[#eeeae5] transition-colors"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => onDelete(project.id)}
+                  className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#7a7570] hover:text-[#cc5555] transition-colors"
+                >
+                  Del
+                </button>
               </div>
             </div>
           ))}
         </div>
       )}
     </div>
-  );
+  )
 }

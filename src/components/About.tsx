@@ -1,13 +1,13 @@
-import mePhoto from "@/imports/me.jpg";
-import RevealWrapper from "./RevealWrapper";
+import mePhoto from "@/imports/me.jpg"
+import RevealWrapper from "./RevealWrapper"
 
 const pillars = [
-  { label: "Pacing",  note: "Rhythm that holds attention" },
-  { label: "Story",   note: "Structure that creates meaning" },
+  { label: "Pacing", note: "Rhythm that holds attention" },
+  { label: "Story", note: "Structure that creates meaning" },
   { label: "Visuals", note: "Grade, motion, and light" },
-  { label: "Sound",   note: "Music, atmosphere, clarity" },
-  { label: "Color",   note: "Tone that sets the world" },
-];
+  { label: "Sound", note: "Music, atmosphere, clarity" },
+  { label: "Color", note: "Tone that sets the world" },
+]
 
 export default function About() {
   return (
@@ -35,7 +35,6 @@ export default function About() {
 
         {/* Three-column: photo | body copy | pillars */}
         <div className="grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr_260px] gap-12 lg:gap-16 items-start">
-
           {/* Photo */}
           <RevealWrapper delay={100}>
             <div className="w-full">
@@ -59,8 +58,8 @@ export default function About() {
           <RevealWrapper delay={180}>
             <div className="space-y-5">
               <p className="font-sans text-[#7a7570] leading-[1.8] text-[0.93rem]">
-                I'm Lawrie — a video editor based in Nairobi, Kenya. I work
-                with creators, brands, and businesses to shape raw footage into
+                I'm Lawrie — a video editor based in Nairobi, Kenya. I work with
+                creators, brands, and businesses to shape raw footage into
                 polished, story-driven content that holds attention from the
                 first frame to the last.
               </p>
@@ -81,7 +80,10 @@ export default function About() {
           <RevealWrapper delay={260} className="md:col-span-2 lg:col-span-1">
             <div className="divide-y divide-[rgba(238,234,229,0.07)]">
               {pillars.map((pillar, i) => (
-                <div key={pillar.label} className="flex items-center justify-between py-4">
+                <div
+                  key={pillar.label}
+                  className="flex items-center justify-between py-4"
+                >
                   <div className="flex items-center gap-5">
                     <span className="text-[9px] font-sans text-[#4a4845] w-4 text-right tabular-nums">
                       {String(i + 1).padStart(2, "0")}
@@ -100,5 +102,5 @@ export default function About() {
         </div>
       </div>
     </section>
-  );
+  )
 }

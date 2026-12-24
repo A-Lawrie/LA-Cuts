@@ -1,35 +1,42 @@
-import { useState } from "react";
-import { Project, LONGFORM_SUBCATEGORIES, SHORTFORM_SUBCATEGORIES } from "../types";
-import { getYouTubeThumbnail } from "../utils/youtube";
-import { getDriveThumbnail } from "../utils/drive";
-import RevealWrapper from "./RevealWrapper";
+import { useState } from "react"
+import {
+  Project,
+  LONGFORM_SUBCATEGORIES,
+  SHORTFORM_SUBCATEGORIES,
+} from "../types"
+import { getYouTubeThumbnail } from "../utils/youtube"
+import { getDriveThumbnail } from "../utils/drive"
+import RevealWrapper from "./RevealWrapper"
 
 interface PortfolioProps {
-  projects: Project[];
-  onSelectProject: (project: Project) => void;
+  projects: Project[]
+  onSelectProject: (project: Project) => void
 }
 
 function toTitleCase(str: string): string {
-  return str.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return str.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
-export default function Portfolio({ projects, onSelectProject }: PortfolioProps) {
-  const [mainCat, setMainCat] = useState<"longform" | "shortform">("shortform");
-  const [subCat, setSubCat] = useState("all");
+export default function Portfolio({
+  projects,
+  onSelectProject,
+}: PortfolioProps) {
+  const [mainCat, setMainCat] = useState<"longform" | "shortform">("shortform")
+  const [subCat, setSubCat] = useState("all")
 
   const subcategories =
-    mainCat === "longform" ? LONGFORM_SUBCATEGORIES : SHORTFORM_SUBCATEGORIES;
+    mainCat === "longform" ? LONGFORM_SUBCATEGORIES : SHORTFORM_SUBCATEGORIES
 
   const filtered = projects.filter((p) => {
-    if (p.mainCategory !== mainCat) return false;
-    if (subCat === "all") return true;
-    return p.subcategory === subCat;
-  });
+    if (p.mainCategory !== mainCat) return false
+    if (subCat === "all") return true
+    return p.subcategory === subCat
+  })
 
   const switchMainCat = (cat: "longform" | "shortform") => {
-    setMainCat(cat);
-    setSubCat("all");
-  };
+    setMainCat(cat)
+    setSubCat("all")
+  }
 
   return (
     <section
@@ -110,7 +117,7 @@ export default function Portfolio({ projects, onSelectProject }: PortfolioProps)
         )}
       </div>
     </section>
-  );
+  )
 }
 
 function ProjectCard({
@@ -119,14 +126,16 @@ function ProjectCard({
   onClick,
   index,
 }: {
-  project: Project;
-  isShortForm: boolean;
-  onClick: () => void;
-  index: number;
+  project: Project
+  isShortForm: boolean
+  onClick: () => void
+  index: number
 }) {
   const thumbnailUrl =
     project.thumbnailUrl ||
-    (project.videoSource === "youtube" ? getYouTubeThumbnail(project.videoId) : getDriveThumbnail(project.videoId));
+    (project.videoSource === "youtube"
+      ? getYouTubeThumbnail(project.videoId)
+      : getDriveThumbnail(project.videoId))
 
   return (
     <button
@@ -148,7 +157,11 @@ function ProjectCard({
         {/* Hover overlay + play button */}
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-center justify-center">
           <div className="w-11 h-11 rounded-full bg-[rgba(238,234,229,0.12)] border border-[rgba(238,234,229,0.25)] flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-            <svg className="w-[14px] h-[14px] text-[#eeeae5] ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-[14px] h-[14px] text-[#eeeae5] ml-0.5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path d="M8 5v14l11-7z" />
             </svg>
           </div>
@@ -175,5 +188,5 @@ function ProjectCard({
         </h3>
       </div>
     </button>
-  );
+  )
 }

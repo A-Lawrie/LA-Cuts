@@ -1,12 +1,12 @@
-import { useEffect, useRef } from "react";
-import timelineBg from "@/imports/timeline.jpg";
-import { Project } from "../types";
-import { getYouTubeThumbnail } from "../utils/youtube";
-import { getDriveThumbnail } from "../utils/drive";
+import { useEffect, useRef } from "react"
+import timelineBg from "@/imports/timeline.jpg"
+import { Project } from "../types"
+import { getYouTubeThumbnail } from "../utils/youtube"
+import { getDriveThumbnail } from "../utils/drive"
 
 interface HeroProps {
-  featuredProject?: Project;
-  onViewWork: () => void;
+  featuredProject?: Project
+  onViewWork: () => void
 }
 
 /** DaVinci Resolve–style razor / cut-tool icon */
@@ -15,16 +15,32 @@ function CutBlade() {
     <span
       aria-hidden
       className="inline-flex items-center mx-[0.06em]"
-      style={{ height: "0.82em", verticalAlign: "middle", position: "relative", top: "-0.04em" }}
+      style={{
+        height: "0.82em",
+        verticalAlign: "middle",
+        position: "relative",
+        top: "-0.04em",
+      }}
     >
       {/* Blade body — right-pointing wedge */}
-      <svg viewBox="0 0 14 36" fill="none" style={{ height: "100%", width: "auto" }}>
+      <svg
+        viewBox="0 0 14 36"
+        fill="none"
+        style={{ height: "100%", width: "auto" }}
+      >
         <polygon points="0,0 14,18 0,36" fill="#eeeae5" opacity="0.92" />
       </svg>
       {/* Dashed cut line */}
-      <svg viewBox="0 0 5 36" fill="none" style={{ height: "100%", width: "auto", marginLeft: "-0.5px" }}>
+      <svg
+        viewBox="0 0 5 36"
+        fill="none"
+        style={{ height: "100%", width: "auto", marginLeft: "-0.5px" }}
+      >
         <line
-          x1="2" y1="3" x2="2" y2="33"
+          x1="2"
+          y1="3"
+          x2="2"
+          y2="33"
           stroke="rgba(238,234,229,0.45)"
           strokeWidth="1.8"
           strokeDasharray="5 2.8"
@@ -32,45 +48,44 @@ function CutBlade() {
         />
       </svg>
     </span>
-  );
+  )
 }
 
 export default function Hero({ featuredProject, onViewWork }: HeroProps) {
-  const eyebrowRef = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const thumbRef = useRef<HTMLDivElement>(null);
+  const eyebrowRef = useRef<HTMLDivElement>(null)
+  const headlineRef = useRef<HTMLDivElement>(null)
+  const ctaRef = useRef<HTMLDivElement>(null)
+  const thumbRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const elements = [
-      { el: eyebrowRef.current,  delay: 0 },
+      { el: eyebrowRef.current, delay: 0 },
       { el: headlineRef.current, delay: 160 },
-      { el: thumbRef.current,    delay: 340 },
-      { el: ctaRef.current,      delay: 500 },
-    ];
+      { el: thumbRef.current, delay: 340 },
+      { el: ctaRef.current, delay: 500 },
+    ]
     elements.forEach(({ el, delay }) => {
-      if (!el) return;
-      el.style.opacity = "0";
-      el.style.transform = "translateY(18px)";
+      if (!el) return
+      el.style.opacity = "0"
+      el.style.transform = "translateY(18px)"
       setTimeout(() => {
-        if (!el) return;
-        el.style.transition = "opacity 0.9s ease, transform 0.9s ease";
-        el.style.opacity = "1";
-        el.style.transform = "translateY(0)";
-      }, delay);
-    });
-  }, []);
+        if (!el) return
+        el.style.transition = "opacity 0.9s ease, transform 0.9s ease"
+        el.style.opacity = "1"
+        el.style.transform = "translateY(0)"
+      }, delay)
+    })
+  }, [])
 
   const thumbnail = featuredProject
     ? featuredProject.thumbnailUrl ||
       (featuredProject.videoSource === "youtube"
-          ? getYouTubeThumbnail(featuredProject.videoId)
-          : getDriveThumbnail(featuredProject.videoId))
-    : null;
+        ? getYouTubeThumbnail(featuredProject.videoId)
+        : getDriveThumbnail(featuredProject.videoId))
+    : null
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between px-6 md:px-12 lg:px-20 pt-28 pb-10 overflow-hidden">
-
       {/* ── Background: timeline image + layered overlays ── */}
       <div className="absolute inset-0 z-0">
         <img
@@ -81,7 +96,10 @@ export default function Hero({ featuredProject, onViewWork }: HeroProps) {
           style={{ filter: "saturate(1.1)" }}
         />
         {/* Primary dark overlay */}
-        <div className="absolute inset-0" style={{ background: "rgba(8,7,6,0.74)" }} />
+        <div
+          className="absolute inset-0"
+          style={{ background: "rgba(8,7,6,0.74)" }}
+        />
         {/* Vignette — edges darker than center */}
         <div
           className="absolute inset-0"
@@ -93,20 +111,22 @@ export default function Hero({ featuredProject, onViewWork }: HeroProps) {
         {/* Bottom fade into site background */}
         <div
           className="absolute bottom-0 left-0 right-0 h-40"
-          style={{ background: "linear-gradient(to top, #0a0908, transparent)" }}
+          style={{
+            background: "linear-gradient(to top, #0a0908, transparent)",
+          }}
         />
       </div>
 
       {/* ── Main content ── */}
       <div className="relative z-10 max-w-[1280px] mx-auto w-full flex-1 flex flex-col justify-center">
         <div className="grid lg:grid-cols-[1fr_auto] lg:gap-16 items-center">
-
           {/* Left column */}
           <div>
             {/* Eyebrow */}
             <div ref={eyebrowRef} className="mb-8">
               <span className="text-[11px] uppercase tracking-[0.28em] text-[#7a7570] font-sans">
-                Video Editor &amp; Visual Storyteller &nbsp;—&nbsp; Nairobi, Kenya
+                Video Editor &amp; Visual Storyteller &nbsp;—&nbsp; Nairobi,
+                Kenya
               </span>
             </div>
 
@@ -187,9 +207,10 @@ export default function Hero({ featuredProject, onViewWork }: HeroProps) {
           Lawrie Abuna
         </span>
         <span className="text-[10px] font-sans text-[#4a4845]">
-          DaVinci Resolve &nbsp;·&nbsp; Video Editing &nbsp;·&nbsp; Color Grading
+          DaVinci Resolve &nbsp;·&nbsp; Video Editing &nbsp;·&nbsp; Color
+          Grading
         </span>
       </div>
     </section>
-  );
+  )
 }

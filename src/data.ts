@@ -1,6 +1,5 @@
-import { Project } from "./types";
-import { VideoSource } from "./types";
-
+import { Project } from "./types"
+import { VideoSource } from "./types"
 
 export const sampleProjects: Project[] = [
   {
@@ -154,12 +153,7 @@ export const sampleProjects: Project[] = [
     description:
       "A 30-second vertical product film for a wireless earbud launch. Clean, minimal, product-focused with precise sound design and controlled color.",
     featured: false,
-    workItems: [
-      "Editing",
-      "Motion Graphics",
-      "Sound Design",
-      "Color Grading",
-    ],
+    workItems: ["Editing", "Motion Graphics", "Sound Design", "Color Grading"],
     createdAt: "2024-04-18",
   },
-];
+]

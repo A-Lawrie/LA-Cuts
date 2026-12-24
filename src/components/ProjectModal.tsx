@@ -1,16 +1,16 @@
-import { useEffect, useState } from "react";
-import { Project } from "../types";
-import { getDriveEmbedUrl } from "../utils/drive";
+import { useEffect, useState } from "react"
+import { Project } from "../types"
+import { getDriveEmbedUrl } from "../utils/drive"
 
 function toTitleCase(str: string): string {
-  return str.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return str.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
 interface ProjectModalProps {
-  project: Project;
-  projects: Project[];
-  onClose: () => void;
-  onSelectProject: (p: Project) => void;
+  project: Project
+  projects: Project[]
+  onClose: () => void
+  onSelectProject: (p: Project) => void
 }
 
 export default function ProjectModal({
@@ -19,32 +19,37 @@ export default function ProjectModal({
   onClose,
   onSelectProject,
 }: ProjectModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    document.body.style.overflow = "hidden";
-    const t = requestAnimationFrame(() => setMounted(true));
+    document.body.style.overflow = "hidden"
+    const t = requestAnimationFrame(() => setMounted(true))
     return () => {
-      document.body.style.overflow = "";
-      cancelAnimationFrame(t);
-    };
-  }, []);
+      document.body.style.overflow = ""
+      cancelAnimationFrame(t)
+    }
+  }, [])
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft" && prevProject) onSelectProject(prevProject);
-      if (e.key === "ArrowRight" && nextProject) onSelectProject(nextProject);
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  });
+      if (e.key === "Escape") onClose()
+      if (e.key === "ArrowLeft" && prevProject) onSelectProject(prevProject)
+      if (e.key === "ArrowRight" && nextProject) onSelectProject(nextProject)
+    }
+    window.addEventListener("keydown", handler)
+    return () => window.removeEventListener("keydown", handler)
+  })
 
-  const sameCategory = projects.filter((p) => p.mainCategory === project.mainCategory);
-  const currentIndex = sameCategory.findIndex((p) => p.id === project.id);
-  const prevProject = currentIndex > 0 ? sameCategory[currentIndex - 1] : null;
-  const nextProject = currentIndex < sameCategory.length - 1 ? sameCategory[currentIndex + 1] : null;
-  const isShortForm = project.mainCategory === "shortform";
+  const sameCategory = projects.filter(
+    (p) => p.mainCategory === project.mainCategory,
+  )
+  const currentIndex = sameCategory.findIndex((p) => p.id === project.id)
+  const prevProject = currentIndex > 0 ? sameCategory[currentIndex - 1] : null
+  const nextProject =
+    currentIndex < sameCategory.length - 1
+      ? sameCategory[currentIndex + 1]
+      : null
+  const isShortForm = project.mainCategory === "shortform"
 
   return (
     <div
@@ -52,7 +57,9 @@ export default function ProjectModal({
         mounted ? "bg-black/90" : "bg-transparent"
       }`}
       style={{ backdropFilter: mounted ? "blur(8px)" : "none" }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
     >
       <div
         className={`bg-[#111009] w-full max-w-4xl max-h-[92vh] overflow-y-auto border border-[rgba(238,234,229,0.08)] transition-all duration-300 ${
@@ -76,9 +83,20 @@ export default function ProjectModal({
         </div>
 
         {/* Video */}
-        <div className={isShortForm ? "bg-[rgba(238,234,229,0.03)] flex justify-center py-10 px-6" : ""}>
+        <div
+          className={
+            isShortForm
+              ? "bg-[rgba(238,234,229,0.03)] flex justify-center py-10 px-6"
+              : ""
+          }
+        >
           <div className={isShortForm ? "w-full max-w-[300px]" : "w-full"}>
-            <div style={{ position: "relative", paddingTop: isShortForm ? "177.78%" : "56.25%" }}>
+            <div
+              style={{
+                position: "relative",
+                paddingTop: isShortForm ? "177.78%" : "56.25%",
+              }}
+            >
               <iframe
                 src={
                   project.videoSource === "drive"
@@ -88,7 +106,14 @@ export default function ProjectModal({
                 title={project.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
-                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: "none", display: "block" }}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  border: "none",
+                  display: "block",
+                }}
               />
             </div>
           </div>
@@ -155,5 +180,5 @@ export default function ProjectModal({
         </div>
       </div>
     </div>
-  );
+  )
 }
