@@ -1,18 +1,18 @@
-export type MainCategory = "longform" | "shortform";
-export type VideoSource = "youtube" | "drive";
+export type MainCategory = "longform" | "shortform"
+export type VideoSource = "youtube" | "drive"
 
 export interface Project {
-  id: string;
-  title: string;
-  mainCategory: MainCategory;
-  subcategory: string;
-  videoSource: VideoSource;
-  videoId: string;
-  thumbnailUrl?: string;
-  description: string;
-  featured: boolean;
-  workItems: string[];
-  createdAt: string;
+  id: string
+  title: string
+  mainCategory: MainCategory
+  subcategory: string
+  videoSource: VideoSource
+  videoId: string
+  thumbnailUrl?: string
+  description: string
+  featured: boolean
+  workItems: string[]
+  createdAt: string
 }
 
 export const LONGFORM_SUBCATEGORIES = [
@@ -24,7 +24,7 @@ export const LONGFORM_SUBCATEGORIES = [
   { id: "talking-head", label: "Talking Head" },
   { id: "commercial", label: "Commercial" },
   { id: "podcasts", label: "Podcasts" },
-];
+]
 
 export const SHORTFORM_SUBCATEGORIES = [
   { id: "all", label: "All" },
@@ -36,7 +36,7 @@ export const SHORTFORM_SUBCATEGORIES = [
   { id: "color-grading", label: "Color Grading" },
   { id: "cinematic", label: "Cinematic" },
   { id: "commercial", label: "Commercial" },
-];
+]
 
 export const WORK_ITEMS = [
   "Editing",
@@ -48,4 +48,4 @@ export const WORK_ITEMS = [
   "Story Structure",
   "Transitions",
   "Screen Recording",
-];
+]

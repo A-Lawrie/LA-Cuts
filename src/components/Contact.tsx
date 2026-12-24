@@ -1,4 +1,4 @@
-import RevealWrapper from "./RevealWrapper";
+import RevealWrapper from "./RevealWrapper"
 
 export default function Contact() {
   return (
@@ -22,8 +22,7 @@ export default function Contact() {
             >
               Have something
               <br />
-              worth{" "}
-              <em style={{ fontStyle: "italic" }}>editing?</em>
+              worth <em style={{ fontStyle: "italic" }}>editing?</em>
             </h2>
 
             <p className="mt-6 font-sans text-[#7a7570] text-lg leading-relaxed">
@@ -36,7 +35,9 @@ export default function Contact() {
                 className="inline-flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.22em] text-[#eeeae5] hover:text-[#7a7570] transition-colors border-b border-[rgba(238,234,229,0.4)] pb-1 group"
               >
                 Get in touch
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
               </a>
             </div>
           </RevealWrapper>
@@ -45,10 +46,18 @@ export default function Contact() {
           <RevealWrapper delay={200}>
             <div className="flex flex-col lg:items-end gap-5">
               <div className="flex gap-8">
-                <a href="https://www.instagram.com/lawrie_tech?stkn=N3pqaTd5Y2Nqbm41&utm_source=qr" target="_blank" className="text-[11px] uppercase tracking-[0.22em] font-sans text-[#7a7570] hover:text-[#eeeae5] transition-colors">
+                <a
+                  href="https://www.instagram.com/lawrie_tech?stkn=N3pqaTd5Y2Nqbm41&utm_source=qr"
+                  target="_blank"
+                  className="text-[11px] uppercase tracking-[0.22em] font-sans text-[#7a7570] hover:text-[#eeeae5] transition-colors"
+                >
                   Instagram
                 </a>
-                <a href="https://youtube.com/@lawrietech?si=kCErigBgRW8yuStL" target="_blank" className="text-[11px] uppercase tracking-[0.22em] font-sans text-[#7a7570] hover:text-[#eeeae5] transition-colors">
+                <a
+                  href="https://youtube.com/@lawrietech?si=kCErigBgRW8yuStL"
+                  target="_blank"
+                  className="text-[11px] uppercase tracking-[0.22em] font-sans text-[#7a7570] hover:text-[#eeeae5] transition-colors"
+                >
                   YouTube
                 </a>
               </div>
@@ -73,5 +82,5 @@ export default function Contact() {
         </div>
       </div>
     </section>
-  );
+  )
 }
